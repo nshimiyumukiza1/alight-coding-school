@@ -1,19 +1,22 @@
 import { Link } from "react-router";
+
 const Navbar = () => {
   return (
-    <nav className="bg-[#F3F1eD] px-3 py-6">
+    <nav className="bg-[#F3F1ED] py-3 px-6">
       <div className="flex justify-between">
-        <h1 className="font-bold text-2xl"> Alight Coding School</h1>
-        <div className="flex gap-5">
+        <Link to="/" className="text-2xl font-bold">
+          Alight Coding School
+        </Link>
+        <div className="flex gap-x-5">
           <Link
             to="/login"
-            className="px-6 py-2 text-blue-800 border border-blue-800 rounded-sm hover:bg-blue-500 hover:text-white"
+            className="px-6 py-2 text-blue-800 border border-blue-800 rounded-sm hover:bg-blue-800 hover:text-white"
           >
             Login
           </Link>
           <Link
             to="/register"
-            className="bg-blue-800 text-white px-6 py-2 hover:bg-white hover:text-blue-800 hover:border rounded-sm"
+            className="px-6 py-2 text-white bg-blue-800 border border-blue-800 rounded-sm hover:bg-white hover:text-blue-800"
           >
             Register
           </Link>
