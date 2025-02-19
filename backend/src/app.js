@@ -1,15 +1,18 @@
-import express from "express"
-import dotenv from "dotenv"
+import express from "express";
+import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
+import userRouter from "./routes/user.route.js";
+import bodyParser from "body-parser";
 
-dotenv.config()
+dotenv.config();
 
 const app = express();
 
-const PORT = process.env.PORT || 4000
-
+const PORT = process.env.PORT || 4000;
+app.use(bodyParser.json());
+app.use("/user", userRouter);
 
 app.listen(PORT, async () => {
-    await connectDB()
-    console.log(`server started in http://localhost:${4000}`);
-})
+  await connectDB();
+  console.log(`server started at http://localhost:${PORT}`);
+});
