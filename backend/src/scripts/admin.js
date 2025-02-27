@@ -11,7 +11,7 @@ export const createAdminAccount = async () => {
         firstName: "Admin",
         lastName: "User",
         email: "admin@codingschool.com",
-        password: await bcrypt.hast("admin", 10),
+        password: await bcrypt.hash("admin", 10),
         role: "admin",
       });
       await newAdmin.save();

@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 const Login = () => {
+	const navigate = useNavigate();
 	const [formData, setFormData] = useState({
 		email: "",
 		password: "",
@@ -17,8 +19,30 @@ const Login = () => {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		console.log(formData);
-	};
+		try {
+		  const response = await fetch(" http://localhost:4000/user/login", {
+			method: "POST",
+			headers: {
+			  "Content-Type": "application/json",
+			},
+			body: JSON.stringify(formData),
+		  });
+		  const result = await response.json();
+		  localStorage.setItem("token", result.token);
+		  console.log(result);
+	
+		  navigate("/home");
+		} catch (error) {
+		  console.log("Error Register:", error.message);
+		} finally {
+		  setFormData({
+			firstName: "",
+			lastName: "",
+			email: "",
+			password: "",
+		  });
+		}
+	  };
 
 	return (
 		<div className="mt-20">
