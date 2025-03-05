@@ -20,3 +20,7 @@ export const authenticateToken = (req, res, next) => {
     next();
   })
 }
+
+export const verifyToken = token => {
+  return jwt.verify(token, secretKey);
+}

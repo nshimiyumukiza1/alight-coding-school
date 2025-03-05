@@ -20,7 +20,7 @@ const Login = () => {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		try {
-		  const response = await fetch(" http://localhost:4000/user/login", {
+		  const response = await fetch("http://localhost:4000/user/login", {
 			method: "POST",
 			headers: {
 			  "Content-Type": "application/json",
@@ -30,7 +30,6 @@ const Login = () => {
 		  const result = await response.json();
 		  localStorage.setItem("token", result.token);
 		  console.log(result);
-	
 		  navigate("/home");
 		} catch (error) {
 		  console.log("Error Register:", error.message);
@@ -46,7 +45,7 @@ const Login = () => {
 
 	return (
 		<div className="mt-20">
-			<form onSubmit={handleSubmit} className="w-1/2 p-4 mx-auto bg-gray-100 rounded-sm shadow-sm flex flex-col gap-y-3">
+			<form onSubmit={handleSubmit} className="flex flex-col w-1/2 p-4 mx-auto bg-gray-100 rounded-sm shadow-sm gap-y-3">
 				<h1 className="text-xl font-semibold">Login</h1>
 		
 				<label className="flex flex-col">
@@ -71,7 +70,7 @@ const Login = () => {
              className="border border-blue-800 rounded-sm px-3 py-1.5 outline-none"
 					/>
 				</label>
-				<button className="px-6 py-2 bg-blue-800 text-white hover:border hover:border-blue-800 hover:bg-white rounded-sm  hover:text-blue-800">Login</button>
+				<button className="px-6 py-2 text-white bg-blue-800 rounded-sm hover:border hover:border-blue-800 hover:bg-white hover:text-blue-800">Login</button>
 			</form>
 		</div>
 	);
