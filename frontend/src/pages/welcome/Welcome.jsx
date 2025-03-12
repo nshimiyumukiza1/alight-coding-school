@@ -1,9 +1,13 @@
 import Hero from "../../components/Hero";
+import Partners from "../../components/Partners";
+import Stats from "../../components/Stats";
 
 const Welcome = () => {
   return (
-    <div className="max-w-[1280px] w-[90%] px-6 mx-auto">
+    <div className="">
       <Hero />
+      <Stats />
+      <Partners />
     </div>
   );
 };

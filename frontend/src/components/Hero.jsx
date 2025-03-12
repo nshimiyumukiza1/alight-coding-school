@@ -26,7 +26,7 @@ const Hero = () => {
   ];
 
   return (
-    <div className="relative">
+    <div className="relative max-w-[1280px] w-[90%] px-6 mx-auto">
       <Swiper
         modules={[Pagination, Autoplay]}
         slidesPerView={1}
@@ -60,7 +60,7 @@ const Hero = () => {
                   </button>
                 </div>
               </div>
-              <div className="relative w-full max-w-md h-80">
+              <div className="relative w-full h-48 max-w-md sm:h-80">
                 <img
                   src={slide.image.srcLink || "/placeholder.svg"}
                   alt={slide.image.altText}
