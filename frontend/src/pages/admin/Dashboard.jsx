@@ -9,7 +9,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await fetch("http://localhost:4000/user/users", {
+        const response = await fetch("http://localhost:8081/user/users", {
           headers: {
             Authorization: `Bearer ${token}`
           }
