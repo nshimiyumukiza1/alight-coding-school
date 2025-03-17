@@ -1,119 +1,89 @@
-import { useState, useEffect } from "react"
-import { useNavigate } from "react-router"
-import ApplicationProcess from "../../components/ApplicationProcess"
-
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
+import ApplicationProcess from "../../components/ApplicationProcess";
 const Home = () => {
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [showModal, setShowModal] = useState(false)
+  const [user, setUser] = useState(null);
+  const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     phone: "",
     education: "",
     reason: "",
-  })
-  const navigate = useNavigate()
-
+  });
+  const navigate = useNavigate();
   useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        const token = localStorage.getItem("token")
-        if (!token) {
-          navigate("/login")
-          return
-        }
-
-        const response = await fetch("http://localhost:8081/user/users", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        })
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch user data")
-        }
-
-        const userData = await response.json()
-        setUser(userData)
-      } catch (error) {
-        console.error("Error fetching user data:", error)
-        localStorage.removeItem("token")
-        navigate("/login")
-      } finally {
-        setLoading(false)
+    const getUser = () => {
+      const token = localStorage.getItem("token");
+      const loggedInUser = localStorage.getItem("loggedInUser");
+      if (!token) {
+        navigate("/login");
+        return;
       }
-    }
-
-    fetchUserData()
-  }, [navigate])
-
+      setUser(JSON.parse(loggedInUser));
+    };
+    getUser();
+  }, [navigate]);
   const handleInputChange = (e) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setFormData({
       ...formData,
       [name]: value,
-    })
-  }
-
+    });
+  };
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
     try {
-      const token = localStorage.getItem("token")
-      const response = await fetch("http://localhost:8081/applications/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(formData),
-      })
-
+      const token = localStorage.getItem("token");
+      const response = await fetch(
+        "http://localhost:8081/applications/submit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(formData),
+        }
+      );
       if (!response.ok) {
-        throw new Error("Failed to submit application")
+        throw new Error("Failed to submit application");
       }
-
-      alert("Application submitted successfully!")
-      setShowModal(false)
+      alert("Application submitted successfully!");
+      setShowModal(false);
       setFormData({
         fullName: "",
         email: "",
         phone: "",
         education: "",
         reason: "",
-      })
+      });
     } catch (error) {
-      console.error("Error submitting application:", error)
-      alert("Failed to submit application. Please try again.")
+      console.error("Error submitting application:", error);
+      alert("Failed to submit application. Please try again.");
     }
-  }
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-50 to-indigo-50">
-        <div className="w-16 h-16 border-t-4 border-blue-600 border-solid rounded-full animate-spin"></div>
-      </div>
-    )
-  }
-
+  };
   return (
     <div className="min-h-screen">
       <main className="py-8 sm:px-6 lg:px-8 max-w-[1280px] w-[90%] px-6 mx-auto">
         <div className="mb-10">
           <div className="overflow-hidden transition-all transform bg-white border-2 border-gray-100 rounded-2xl">
             <div className="md:flex">
-              <div className="md:flex-shrink-0">
-              </div>
+              <div className="md:flex-shrink-0"></div>
               <div className="p-8">
                 <div className="text-sm font-semibold tracking-wide text-blue-700 uppercase">
                   Your Coding Journey Starts Here
                 </div>
                 <h2 className="mt-2 !text-2xl font-semibold leading-8 tracking-tight text-gray-900 sm:text-4xl">
-                  Welcome, {user?.firstName || "Student"}
+                  Welcome,{" "}
+                  {user?.firstName && user?.lastName
+                    ? `${user.firstName} ${user.lastName}`
+                    : "Student"}
                 </h2>
                 <p className="mt-4 text-lg text-gray-600">
-                  We're excited to have you here. Our coding school offers a comprehensive curriculum designed to
-                  transform beginners into professional developers. Ready to start your coding journey?
+                  We're excited to have you here. Our coding school offers a
+                  comprehensive curriculum designed to transform beginners into
+                  professional developers. Ready to start your coding journey?
                 </p>
                 <div className="mt-6">
                   <button
@@ -128,7 +98,12 @@ const Home = () => {
                       viewBox="0 0 24 24"
                       stroke="currentColor"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M13 7l5 5m0 0l-5 5m5-5H6"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -136,14 +111,20 @@ const Home = () => {
             </div>
           </div>
         </div>
-
         <div className="mb-10">
-          <h2 className="mb-6 text-base font-semibold text-center text-blue-700 sm:text-lg md:text-2xl">Application Criteria</h2>
+          <h2 className="mb-6 text-base font-semibold text-center text-blue-700 sm:text-lg md:text-2xl">
+            Application Criteria
+          </h2>
           <div className="grid gap-6 md:grid-cols-2">
             <div className="p-6 overflow-hidden bg-white border-2 border-gray-100 rounded-xl">
               <div className="flex items-center mb-4">
                 <div className="p-3 mr-4 bg-blue-100 rounded-full">
-                  <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg
+                    className="w-6 h-6 text-blue-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -152,7 +133,9 @@ const Home = () => {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Education Requirements</h3>
+                <h3 className="text-xl font-semibold text-gray-900">
+                  Education Requirements
+                </h3>
               </div>
               <ul className="space-y-2 text-gray-600 ml-14">
                 <li className="flex items-start">
@@ -162,7 +145,12 @@ const Home = () => {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   High school graduate
                 </li>
@@ -173,17 +161,26 @@ const Home = () => {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   High school diploma
                 </li>
               </ul>
             </div>
-
             <div className="p-6 overflow-hidden bg-white border-2 border-gray-100 rounded-xl">
               <div className="flex items-center mb-4">
                 <div className="p-3 mr-4 bg-indigo-100 rounded-full">
-                  <svg className="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg
+                    className="w-6 h-6 text-indigo-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -192,7 +189,9 @@ const Home = () => {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Personal Qualities</h3>
+                <h3 className="text-xl font-semibold text-gray-900">
+                  Personal Qualities
+                </h3>
               </div>
               <ul className="space-y-2 text-gray-600 ml-14">
                 <li className="flex items-start">
@@ -202,7 +201,12 @@ const Home = () => {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   Passionate about learning and coding
                 </li>
@@ -213,7 +217,12 @@ const Home = () => {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   Ready to commit 8-10 months full-time
                 </li>
@@ -221,41 +230,57 @@ const Home = () => {
             </div>
           </div>
         </div>
-
         <ApplicationProcess />
-
         <div className="flex justify-center py-6 md:py-10">
           <div className="p-1 rounded-xl">
             <button
               onClick={() => setShowModal(true)}
-                className="px-6 py-2 text-blue-800 border border-blue-800 rounded-sm hover:bg-blue-800 hover:text-white"
-              >
-                Apply Now
-              </button>
+              className="px-6 py-2 text-blue-800 border border-blue-800 rounded-sm hover:bg-blue-800 hover:text-white"
+            >
+              Apply Now
+            </button>
           </div>
         </div>
       </main>
-
       {/* Application Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-y-auto bg-gray-900 bg-opacity-75">
           <div className="relative w-full max-w-2xl p-8 mx-auto bg-white border shadow-2xl rounded-xl">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-2xl font-bold text-gray-900">Application Form</h3>
-              <button onClick={() => setShowModal(false)} className="text-gray-500 transition hover:text-gray-700">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              <h3 className="text-2xl font-bold text-gray-900">
+                Application Form
+              </h3>
+              <button
+                onClick={() => setShowModal(false)}
+                className="text-gray-500 transition hover:text-gray-700"
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
-
             <div className="mb-6">
-              <p className="text-gray-600">Please fill out all fields to apply to our coding school program.</p>
+              <p className="text-gray-600">
+                Please fill out all fields to apply to our coding school
+                program.
+              </p>
             </div>
-
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="fullName" className="block mb-1 text-sm font-medium text-gray-700">
+                <label
+                  htmlFor="fullName"
+                  className="block mb-1 text-sm font-medium text-gray-700"
+                >
                   Full Name
                 </label>
                 <input
@@ -269,9 +294,11 @@ const Home = () => {
                   placeholder="Enter your full name"
                 />
               </div>
-
               <div>
-                <label htmlFor="email" className="block mb-1 text-sm font-medium text-gray-700">
+                <label
+                  htmlFor="email"
+                  className="block mb-1 text-sm font-medium text-gray-700"
+                >
                   Email Address
                 </label>
                 <input
@@ -285,9 +312,11 @@ const Home = () => {
                   placeholder="you@example.com"
                 />
               </div>
-
               <div>
-                <label htmlFor="phone" className="block mb-1 text-sm font-medium text-gray-700">
+                <label
+                  htmlFor="phone"
+                  className="block mb-1 text-sm font-medium text-gray-700"
+                >
                   Phone Number
                 </label>
                 <input
@@ -301,9 +330,11 @@ const Home = () => {
                   placeholder="(123) 456-7890"
                 />
               </div>
-
               <div>
-                <label htmlFor="education" className="block mb-1 text-sm font-medium text-gray-700">
+                <label
+                  htmlFor="education"
+                  className="block mb-1 text-sm font-medium text-gray-700"
+                >
                   Education Background
                 </label>
                 <select
@@ -323,9 +354,11 @@ const Home = () => {
                   <option value="other">Other</option>
                 </select>
               </div>
-
               <div>
-                <label htmlFor="reason" className="block mb-1 text-sm font-medium text-gray-700">
+                <label
+                  htmlFor="reason"
+                  className="block mb-1 text-sm font-medium text-gray-700"
+                >
                   Why do you want to join our coding school?
                 </label>
                 <textarea
@@ -339,7 +372,6 @@ const Home = () => {
                   placeholder="Tell us about your motivation and goals..."
                 ></textarea>
               </div>
-
               <div className="flex justify-end pt-4 space-x-4">
                 <button
                   type="button"
@@ -360,8 +392,6 @@ const Home = () => {
         </div>
       )}
     </div>
-  )
-}
-
-export default Home
-
+  );
+};
+export default Home;

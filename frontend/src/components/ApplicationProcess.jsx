@@ -52,7 +52,7 @@ const ApplicationProcess = () => {
 
               <div className="items-center mb-6 md:mb-12 md:flex">
                 <div className="hidden mb-6 md:flex md:w-1/2 md:mb-0 md:pr-10 md:justify-end">
-                  <div className="max-w-md p-6 bg-white border-2 border-gray-100 rounded-xl hover:shadow-xl">
+                  <div className="max-w-md p-6 bg-white border-2 border-gray-100 rounded-xl">
                     <h3 className="mb-2 text-xl font-bold text-gray-900">3. Check the Criteria</h3>
                     <p className="text-gray-600">Review the application requirements to ensure you qualify.</p>
                   </div>
