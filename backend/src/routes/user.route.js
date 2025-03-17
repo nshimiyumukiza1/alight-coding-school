@@ -7,6 +7,6 @@ const router = express.Router();
 router.post("/register", createUser);
 router.post("/login",login);
 router.post("/refresh-token",refreshToken);
-router.get("/users", authenticateToken, getUsers);
+router.get("/users/", authenticateToken, getUsers);
 
 export default router;

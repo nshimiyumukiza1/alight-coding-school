@@ -1,5 +1,8 @@
 import { createUserService } from "../services/signup.service.js";
-import { loginService, refreshTokenService } from "../services/login.service.js";
+import {
+  loginService,
+  refreshTokenService,
+} from "../services/login.service.js";
 import { getUsersService } from "../services/user.service.js";
 
 export const createUser = async (req, res) => {
@@ -16,13 +19,12 @@ export const createUser = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const token = await loginService(email, password);
-    res.json({ token: token });
-
+    const { token, existingUser } = await loginService(email, password);
+    res.json({ token, existingUser });
   } catch (error) {
     res.status(401).json({ message: "Invalid Credentials" });
   }
-}
+};
 
 export const getUsers = async (req, res) => {
   try {
@@ -31,7 +33,7 @@ export const getUsers = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: error });
   }
-}
+};
 
 export const refreshToken = async (req, res) => {
   try {
@@ -41,4 +43,4 @@ export const refreshToken = async (req, res) => {
   } catch (error) {
     res.status(401).json({ message: "Invalid Token" });
   }
-}
+};

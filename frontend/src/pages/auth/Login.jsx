@@ -30,6 +30,7 @@ const Login = () => {
       });
       const result = await response.json();
       localStorage.setItem("token", result.token);
+      localStorage.setItem("loggedInUser",JSON.stringify(result.existingUser));
       console.log(result);
       navigate("/home");
     } catch (error) {
