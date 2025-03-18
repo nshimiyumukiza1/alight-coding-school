@@ -5,19 +5,43 @@ import userRouter from "./routes/user.route.js";
 import { createAdminAccount } from "./scripts/admin.js";
 import bodyParser from "body-parser";
 import cors from "cors";
+import multer from "multer";
+import { createApplication } from "./controllers/application.controller.js";
 
 dotenv.config();
 
 const app = express();
 
 const PORT = process.env.PORT || 4000;
+
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'uploads/')
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now();
+    cb(null, uniqueSuffix + file.originalname)
+  }
+})
+
+const upload = multer({ storage: storage })
+
 app.use(bodyParser.json());
 app.use(cors());
 
 createAdminAccount();
 app.use("/user", userRouter);
 
+app.post(
+	"/api/applications",
+	upload.fields([
+		{ name: "cv", maxCount: 1 },
+		{ name: "certificate", maxCount: 1 },
+	]),
+	createApplication
+);
+
 app.listen(PORT, async () => {
-  await connectDB();
-  console.log(`server started at http://localhost:${PORT}`);
+	await connectDB();
+	console.log(`server started at http://localhost:${PORT}`);
 });
