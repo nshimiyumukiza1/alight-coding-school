@@ -9,7 +9,18 @@ const applicationSchema = mongoose.Schema(
     codingCamp: String,
     certificate: String,
     cv: String,
-    userId: String,
+    user: {
+      type: {
+        _id: mongoose.Schema.Types.ObjectId,
+        firstName: String,
+        lastName: String,
+        email: String,
+        role: String,
+        createdAt: Date,
+        updatedAt: Date,
+      },
+      required: true,
+    }
   },
   { timestamps: true }
 );

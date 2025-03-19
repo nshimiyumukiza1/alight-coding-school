@@ -13,7 +13,7 @@ const Home = () => {
   const [codingCamp, setCodingCamp] = useState("");
   const [certificate, setCertificate] = useState(null);
   const [cv, setCv] = useState(null);
-  const [userId, setUserId] = useState(JSON.parse(localStorage.getItem("loggedInUser"))._id);
+  const [loggedInUser, setLoggedInUser] = useState(localStorage.getItem("loggedInUser"));
 
 	const navigate = useNavigate();
 	useEffect(() => {
@@ -41,7 +41,7 @@ const Home = () => {
     formData.append("codingCamp", codingCamp);
     formData.append("certificate", certificate);
     formData.append("cv", cv);
-    formData.append("userId", userId);
+    formData.append("user", loggedInUser);
 
 		try {
 			const response = await fetch("http://localhost:8081/api/applications", {
@@ -415,10 +415,7 @@ const Home = () => {
 									type="file"
                   accept="application/pdf"
 									name="certificate"
-									onChange={e => {
-                    console.log(e.target.files[0]);
-                    setCertificate(e.target.files[0])
-                  }}
+									onChange={e => setCertificate(e.target.files[0])}
 									className="rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 block flex-1 min-w-0 w-full text-sm p-2.5 dark:placeholder-gray-400 outline-none"
 									placeholder="Upload your A level certificate"
 								/>
@@ -439,10 +436,7 @@ const Home = () => {
 									type="file"
                   accept="application/pdf"
 									name="cv"
-									onChange={e => {
-                    console.log(e.target.files[0]);
-                    setCv(e.target.files[0]);
-                  }}
+									onChange={e => setCv(e.target.files[0])}
 									className="rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 block flex-1 min-w-0 w-full text-sm p-2.5 dark:placeholder-gray-400 outline-none"
 									placeholder="Upload your CV"
 								/>
