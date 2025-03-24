@@ -8,7 +8,7 @@ import { createAdminAccount } from "./scripts/admin.js";
 import bodyParser from "body-parser";
 import cors from "cors";
 import multer from "multer";
-import { createApplication, getAllApplications, getApplication } from "./controllers/application.controller.js";
+import { createApplication, getAllApplications, getApplication, getUserApplication, updateApplication } from "./controllers/application.controller.js";
 import { authenticateToken } from "./utils/authMiddleware.js";
 
 dotenv.config();
@@ -56,6 +56,10 @@ app.post(
 app.get("/api/applications", getAllApplications);
 
 app.get("/api/applications/:id", authenticateToken, getApplication);
+
+app.get("/api/user/application/:id", authenticateToken, getUserApplication);
+
+app.put("/api/applications/:id", authenticateToken, updateApplication);
 
 app.listen(PORT, async () => {
   await connectDB();

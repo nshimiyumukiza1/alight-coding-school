@@ -50,6 +50,7 @@ const Dashboard = () => {
                 <th className="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">Age</th>
                 <th className="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">Coding Camp</th>
                 <th className="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">Applied On</th>
+                <th className="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">Status</th>
                 <th className="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">Actions</th>
               </tr>
             </thead>
@@ -68,6 +69,11 @@ const Dashboard = () => {
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-500 whitespace-nowrap">
                     {formatDate(application.createdAt)}
+                  </td>
+                  <td className="px-6 py-4 text-sm text-gray-500 whitespace-nowrap">
+                    <button className={`${application.status === 'pending' ? 'bg-gray-100 text-gray-700' : application.status === 'rejected' ? 'bg-red-200 text-gray-700' : 'bg-green-300'} px-3 py-2 rounded-md`}>
+                      {application.status.charAt(0).toUpperCase() + application.status.slice(1)}
+                    </button>
                   </td>
                   <td className="px-6 py-4 text-sm font-medium text-right whitespace-nowrap">
                     <button

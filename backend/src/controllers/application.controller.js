@@ -44,3 +44,33 @@ export const getApplication = async (req, res) => {
 			res.status(500).json({ message: error.message })
 		}
 }
+
+export const getUserApplication = async (req, res) => {
+	try {
+		const { id } = req.params;
+		const application = await Application.findOne({ "user._id": id });
+
+		if (!application) {
+			return res.status(404).json({ message: "Application not found" });
+		}
+
+		res.status(200).json(application);
+	} catch(error) {
+		res.status(500).json({ message: error.message })
+	}
+}
+
+export const updateApplication = async (req, res) => {
+	try {
+			const { id } = req.params;
+			const { status } = req.body;
+			const application = await Application.findByIdAndUpdate(id, { status }, { new: true });
+			if(!application) {
+				return res.status(404).json({ message: "Application not found"});
+			}
+	
+			res.status(200).json(application);
+		} catch(error) {
+			res.status(500).json({ message: error.message });
+		}
+}

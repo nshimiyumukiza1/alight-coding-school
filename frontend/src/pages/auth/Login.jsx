@@ -9,6 +9,8 @@ const Login = () => {
     password: "",
   });
 
+  const [error, setError] = useState("");
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
@@ -28,13 +30,23 @@ const Login = () => {
         },
         body: JSON.stringify(formData),
       });
+
+      if(!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Login failed");
+      }
       const result = await response.json();
       localStorage.setItem("token", result.token);
       localStorage.setItem("loggedInUser",JSON.stringify(result.existingUser));
-      console.log(result);
-      navigate("/home");
+
+      if (result.existingUser.role === "admin") {
+        navigate("/dashboard");
+      } else {
+        navigate("/home");
+      }
     } catch (error) {
       console.log("Error Register:", error.message);
+      setError(error.message || "Login failed. Please try again.");
     } finally {
       setFormData({
         firstName: "",
@@ -57,6 +69,11 @@ const Login = () => {
             className="flex flex-col w-full p-4 bg-gray-100 rounded-lg shadow-sm gap-y-3"
           >
             <h1 className="text-xl font-semibold text-gray-600">Login</h1>
+            {error && (
+              <div className="p-2 text-sm text-red-600 bg-red-100 rounded-md">
+                {error}
+              </div>
+            )}
             <div className="flex">
               <span className="inline-flex items-center px-3 text-sm text-gray-900 border border-gray-300 bg-gray-200- border-e-0 rounded-s-md">
                 <svg

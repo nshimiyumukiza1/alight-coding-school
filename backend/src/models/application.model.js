@@ -9,6 +9,11 @@ const applicationSchema = mongoose.Schema(
     codingCamp: String,
     certificate: String,
     cv: String,
+    status: {
+      type: String,
+      enum: ["pending", "approved", "rejected"],
+      default: "pending",
+    },
     user: {
       type: {
         _id: mongoose.Schema.Types.ObjectId,
