@@ -94,6 +94,7 @@ const Login = () => {
                 onChange={handleInputChange}
                 className="rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 block flex-1 min-w-0 w-full text-sm p-2.5 dark:placeholder-gray-400 outline-none"
                 placeholder="Email"
+                required
               />
             </div>
             <div className="flex">
@@ -115,6 +116,7 @@ const Login = () => {
                 onChange={handleInputChange}
                 className="rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 block flex-1 min-w-0 w-full text-sm p-2.5 dark:placeholder-gray-400 outline-none"
                 placeholder="Password"
+                required
               />
             </div>
 
