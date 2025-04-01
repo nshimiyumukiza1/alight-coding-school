@@ -37,7 +37,7 @@ const Home = () => {
 		const fetchUserApplication = async () => {
 			try {
 				const response = await fetch(
-					"http://localhost:8081/api/user/application/" +
+					"https://alight-coding-school-website-backend.onrender.com/api/user/application/" +
 						JSON.parse(loggedInUser)._id,
 					{
 						headers: {
@@ -78,7 +78,7 @@ const Home = () => {
 		formData.append("user", loggedInUser);
 
 		try {
-			const response = await fetch("http://localhost:8081/api/applications", {
+			const response = await fetch("https://alight-coding-school-website-backend.onrender.com/api/applications", {
 				method: "POST",
 				body: formData,
 			});
