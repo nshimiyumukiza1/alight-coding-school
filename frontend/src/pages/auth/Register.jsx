@@ -23,7 +23,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(" http://localhost:8081/user/register", {
+      const response = await fetch("https://alight-coding-school-website-backend.onrender.com/user/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
