@@ -19,7 +19,7 @@ const Dashboard = () => {
 	useEffect(() => {
 		const fetchApplications = async () => {
 			try {
-				const response = await fetch("http://localhost:8081/api/applications", {
+				const response = await fetch("https://alight-coding-school-website-backend.onrender.com/api/applications", {
 					headers: {
 						Authorization: `Bearer ${token}`,
 					},
