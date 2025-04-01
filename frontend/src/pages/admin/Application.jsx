@@ -26,7 +26,7 @@ const Application = () => {
 			setLoading(true);
 			try {
 				const response = await fetch(
-					`http://localhost:8081/api/applications/${id}`,
+					`https://alight-coding-school-website-backend.onrender.com/api/applications/${id}`,
 					{
 						headers: {
 							Authorization: `Bearer ${token}`,
@@ -58,7 +58,7 @@ const Application = () => {
 	const processApplication = async (status) => {
 		try {
 			const response = await fetch(
-				`http://localhost:8081/api/applications/${application._id}`,
+				`https://alight-coding-school-website-backend.onrender.com/api/applications/${application._id}`,
 				{
 					method: "PUT",
 					headers: {
